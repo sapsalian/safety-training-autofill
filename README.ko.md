@@ -10,9 +10,9 @@
 
 [English](README.md) | **한국어**
 
-[![손으로 넣을 때와 safety-training-autofill을 쓸 때 비교](docs/images/demo.ko.gif)](docs/images/demo.ko.mp4)
+[![손으로 넣을 때와 safety-training-autofill을 쓸 때 비교](docs/images/demo.ko.gif)](#전체-영상)
 
-<sub>양쪽 모두 10배속으로 시작하고, 앱이 끝난 뒤 남은 손 입력은 580배속입니다. 누르면 전체 영상을 볼 수 있습니다.</sub>
+<sub>양쪽 모두 10배속으로 시작하고, 앱이 끝난 뒤 남은 손 입력은 580배속입니다. [전체 영상 보기 (65초)](#전체-영상)</sub>
 
 </div>
 
@@ -31,6 +31,10 @@
 저장이 10번에 한 번 실패하거나 중간에 멈춰도 누락과 중복이 없었습니다.
 
 <sub>저장소에 들어 있는 모의 사이트에서 잰 값이며, 실제 사이트는 응답이 더 느립니다. 양쪽 모두 분당 300타로 재연했고, 다음 달은 46건입니다. [측정 방법](docs/DESIGN.md#측정-방법)</sub>
+
+### 전체 영상
+
+https://github.com/user-attachments/assets/41fe5663-383c-413d-a7b0-918368ec82a1
 
 ## 주요 기능
 

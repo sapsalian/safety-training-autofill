@@ -10,9 +10,9 @@
 
 **English** | [한국어](README.ko.md)
 
-[![Registering by hand and with safety-training-autofill, side by side](docs/images/demo.en.gif)](docs/images/demo.en.mp4)
+[![Registering by hand and with safety-training-autofill, side by side](docs/images/demo.en.gif)](#full-video)
 
-<sub>Both sides start at 10x speed; once the app is done, the rest by hand plays at 580x. Click for the full video.</sub>
+<sub>Both sides start at 10x speed; once the app is done, the rest by hand plays at 580x. [Watch the full video (65 s)](#full-video)</sub>
 
 </div>
 
@@ -31,6 +31,10 @@ The first month includes typing in the two trainings once. When the app finished
 Nothing was missing or duplicated, even when one save in ten failed or the run was stopped halfway.
 
 <sub>Measured on the included mock site; a real site responds more slowly. Both sides are re-enacted at 300 keystrokes per minute. The next month had 46 plans. [How it was measured](docs/DESIGN.md#측정-방법)</sub>
+
+### Full video
+
+https://github.com/user-attachments/assets/ecb63745-7984-420f-8547-e509dc289dea
 
 ## Features
 
