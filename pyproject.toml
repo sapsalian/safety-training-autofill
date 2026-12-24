@@ -1,0 +1,24 @@
+[project]
+name = "safety-plan-sync"
+version = "3.0.0"
+description = "건설 현장 안전교육 계획을 달력으로 짜고 사이트에 빠진 것만 등록하는 도구"
+requires-python = ">=3.11"
+dependencies = ["PyQt6>=6.7", "selenium>=4.20", "openpyxl>=3.1", "holidays>=0.50"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "flask>=3"]
+
+[project.gui-scripts]
+safetyplan = "safetyplan.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/safetyplan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "mock_site"]
+markers = ["browser: 실제 엣지 브라우저를 띄우는 테스트"]
