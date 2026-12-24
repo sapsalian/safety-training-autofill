@@ -38,7 +38,8 @@ class Screencast:
                     self._known.add(page["id"])
                     name = "editor" if "/plan/editor" in page["url"] else "main"
                     threading.Thread(target=self._record, args=(f"ws://{self.debugger}/devtools/page/{page['id']}", name), daemon=True).start()
-            time.sleep(0.05)
+            # 물을 때마다 연결을 새로 쓴다. 두 창을 다 찾고도 자주 물으면 PC의 임시 포트가 바닥난다.
+            time.sleep(0.05 if len(self._known) < 2 else 1)
 
     def _record(self, url: str, name: str) -> None:
         try:

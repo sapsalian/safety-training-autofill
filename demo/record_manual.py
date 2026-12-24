@@ -105,7 +105,12 @@ class Person:
             else:
                 self.type(element, values[name])
         self.click("editor", "#btn_save")
-        while self.driver.find_element("css selector", "#save_message").get_attribute("data-state") != "done":
+        message = self.driver.find_element("css selector", "#save_message")
+        deadline = time.perf_counter() + 10
+        while (state := message.get_attribute("data-state")) != "done":
+            if state == "error" or time.perf_counter() > deadline:
+                console = [entry["message"] for entry in self.driver.get_log("browser")]
+                raise RuntimeError(f"저장하지 못했습니다: {message.text} {console}")
             time.sleep(0.02)
         self.wait(0.4)
 
