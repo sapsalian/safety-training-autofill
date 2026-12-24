@@ -17,16 +17,23 @@ These are **plans** for upcoming training, not records that training took place.
 
 v1 and v2 were moved into this repository in 2026 from the files that remained. Their commit dates match the original file timestamps.
 
+The v1 and v2 recordings below are the old code re-run on the mock site in 2026, not footage from the field.
+The clock shows the original speed.
+
 ### v1, February 2022: Excel
 
 [Code](../legacy/v1/autoadd.py). It typed plans from an Excel form into the site, one after another.
 The content was flexible, but every date needed its own ten rows.
+
+![v1 reading two dates from the Excel form and typing them into the site](images/v1.gif)
 
 ### v2, July 2022: just the year and month
 
 [Code](../legacy/v2/autoadd.py). Two recurring trainings were written into the code, and the program asked only for the year and month.
 That left almost nothing to do by hand, but changing a training meant changing the code.
 The site's menu had also changed by then, so the path to the page had to be updated.
+
+![v2 asking for the year and month, then registering the whole month](images/v2.gif)
 
 ### v3, December 2026: a calendar
 

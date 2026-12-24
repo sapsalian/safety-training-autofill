@@ -30,8 +30,9 @@ class Screencast:
             try:
                 with urllib.request.urlopen(f"http://{self.debugger}/json", timeout=2) as response:
                     pages = json.load(response)
-            except OSError:
-                return
+            except OSError:  # 브라우저가 바쁘면 잠시 뒤에 다시 본다
+                time.sleep(0.05)
+                continue
             for page in pages:
                 if page["type"] == "page" and page["id"] not in self._known and page["url"].startswith("http"):
                     self._known.add(page["id"])
@@ -41,15 +42,21 @@ class Screencast:
 
     def _record(self, url: str, name: str) -> None:
         try:
-            socket = websocket.create_connection(url, suppress_origin=True, timeout=1)
-            for number, method, params in (
-                (1, "Page.enable", {}), (2, "Page.startScreencast", {"format": "jpeg", "quality": 92}),
-            ):
-                socket.send(json.dumps({"id": number, "method": method, "params": params}))
+            socket = websocket.create_connection(url, suppress_origin=True, timeout=0.3)
+
+            def start() -> None:
+                for number, method, params in (
+                    (1, "Page.enable", {}), (2, "Page.startScreencast", {"format": "jpeg", "quality": 92}),
+                ):
+                    socket.send(json.dumps({"id": number, "method": method, "params": params}))
+
+            start()
             while not self._stop.is_set():
                 try:
                     message = json.loads(socket.recv())
                 except websocket.WebSocketTimeoutException:
+                    if not self.frames[name]:  # 페이지가 바뀌는 순간에 보낸 요청은 묻힐 수 있다
+                        start()
                     continue
                 if message.get("method") == "Page.screencastFrame":
                     params = message["params"]

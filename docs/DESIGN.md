@@ -133,6 +133,7 @@ ui (PyQt6)  ──→  engine  ──→  site (Selenium)  ──→  사이트
 - 손 입력은 로그인을 마친 목록 화면에서 시작한다. v3은 로그인하는 시간도 들어 있다.
 - 앱 창과 브라우저 창은 따로 녹화해 영상에서 겹쳐 놓았다.
 - 다시 만들려면 `demo/record_manual.py`, `demo/record_auto.py`, `demo/compose.py`를 차례로 실행한다.
+- v1, v2의 GIF는 `demo/record_old.py v1`과 `demo/record_old.py v2`로 만든다. 옛 코드의 고정 대기를 줄여서 돌리고, 시계는 원래 시간으로 되돌려 보여준다.
 
 ## 옛 코드 복원과 공개
 
