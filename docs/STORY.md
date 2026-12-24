@@ -15,6 +15,8 @@ These are **plans** for upcoming training, not records that training took place.
 
 ## Three versions
 
+v1 and v2 were moved into this repository in 2026 from the files that remained. Their commit dates match the original file timestamps.
+
 ### v1, February 2022: Excel
 
 [Code](../legacy/v1/autoadd.py). It typed plans from an Excel form into the site, one after another.
