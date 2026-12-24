@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="mock">시연용 모의 사이트입니다. 아이디 demo, 비밀번호 demo1234</div>
+<form method="post" style="width:320px;margin:120px auto;background:#fff;padding:28px;border:1px solid #d5dbe2">
+<h1 style="font-size:20px;margin:0 0 18px">안전관리 시스템</h1>
+<p><input name="id" placeholder="아이디" autocomplete="off"></p>
+<p><input name="pw" type="password" placeholder="비밀번호"></p>
+<p id="login_error" style="color:#b3261e">{{ error }}</p>
+<div class="btn" style="margin:0;width:100%;text-align:center"><a class="login-button" onclick="document.forms[0].submit()">로그인</a></div>
+</form>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<div class="bar"><b>교육계획 등록</b><span><div id="btn_new" class="btn"><a onclick="blank()">추가</a></div><div id="btn_save" class="btn"><a>저장</a></div></span></div>
+<div id="save_message" data-state="idle" style="padding:6px 14px;min-height:30px"></div>
+<table id="form" style="visibility:hidden">
+<tr><th>제목</th><td id="plan_title" colspan="3"><input data-f="title"></td></tr>
+<tr><th>교육구분</th><td id="plan_kind"><select data-f="kind"><option></option><option>교육</option><option>회의</option></select></td><th>강사</th><td id="plan_trainer"><input data-f="trainer"></td></tr>
+<tr><th>시작일</th><td id="plan_start_date"><input data-f="start_date"></td><th>종료일</th><td id="plan_end_date"><input data-f="end_date"></td></tr>
+<tr><th>시작시간</th><td id="plan_start_time"><input data-f="start_time"></td><th>종료시간</th><td id="plan_end_time"><input data-f="end_time"></td></tr>
+<tr><th>장소</th><td id="plan_place"><input data-f="place"></td><th>실행구분</th><td id="plan_executed"><select data-f="executed"><option>선택</option><option>이행</option><option>미이행</option></select></td></tr>
+<tr><th>대상자</th><td id="plan_trainee" colspan="3"><input data-f="trainee"></td></tr>
+<tr><th>실행사항</th><td id="plan_detail" colspan="3"><textarea data-f="detail" rows="6"></textarea></td></tr></table>
+<script>
+const msg=document.getElementById('save_message'),form=document.getElementById('form');
+function say(state,text){msg.dataset.state=state;msg.textContent=text;msg.style.color=state==='error'?'#b3261e':'#1d6b3a'}
+function blank(){form.querySelectorAll('[data-f]').forEach(e=>{e.tagName==='SELECT'?e.selectedIndex=0:e.value=''});form.style.visibility='visible';say('editing','')}
+document.getElementById('btn_save').onclick=async()=>{
+ const body={};form.querySelectorAll('[data-f]').forEach(e=>body[e.dataset.f]=e.value);say('saving','저장 중');
+ try{const r=await fetch('/api/plans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json();r.ok?say('done','저장되었습니다.'):say('error',j.error)}catch(e){say('error','연결이 끊겼습니다.')}}
+</script>{% endblock %}

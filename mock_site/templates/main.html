@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block head %}<style>
+#wrap{display:flex;height:calc(100vh - 71px)}#sidebar{width:190px;background:#24384d;color:#dbe4ee;overflow:auto}
+#sidebar>div>span{display:block;padding:9px 14px;cursor:pointer}#sidebar>div>div{display:none;background:#1a2a3b}
+#sidebar>div.open>div{display:block}#sidebar>div>div>div{padding:7px 26px;cursor:pointer}
+#topbar{display:flex;list-style:none;margin:0;padding:0;background:#24384d;width:100%;height:38px}#topbar>li{position:relative}#topbar a{color:#fff;padding:10px 16px;display:block;cursor:pointer}
+#topbar ul{display:none;position:absolute;background:#1a2a3b;list-style:none;padding:0;width:180px;z-index:2}#topbar li.open ul{display:block}
+iframe{border:0;flex:1;height:100%}</style>{% endblock %}
+{% block body %}<div class="mock">시연용 모의 사이트입니다.</div><div class="bar" style="background:#fff"><b>안전관리 시스템</b><span>{{ session.user }} 님</span></div>
+{% set tops = ["공지사항","현장정보","조직관리","위험성평가","작업허가","점검관리","교육관리","보호구","장비관리","협력업체","사고관리","통계"] %}
+{% set subs = ["안전보건회의","교육계획","순회점검","무재해관리","안전보건예산","교육실적"] %}
+{% if menu == "topbar" %}<ul id="topbar">{% for t in ["공지사항","위험성평가","점검관리","안전교육","사고관리"] %}
+<li><a onclick="this.parentNode.classList.toggle('open')">{{ t }}</a><ul><li><a {% if t == "안전교육" %}onclick="openPlans()"{% endif %}>{{ "교육계획" if t == "안전교육" else t }}</a></li></ul></li>{% endfor %}</ul>{% endif %}
+<div id="wrap">{% if menu == "left" %}<div id="sidebar">{% for t in tops %}<div>
+<span onclick="this.parentNode.classList.toggle('open')"><span class="menu-name">{{ t }}</span></span>
+<div>{% for s in (subs if t == "교육관리" else [t]) %}<div {% if s == "교육계획" %}onclick="openPlans()"{% endif %}>{{ s }}</div>{% endfor %}</div></div>{% endfor %}</div>{% endif %}
+<div id="content" style="flex:1;display:flex"></div></div>
+<script>function openPlans(){document.getElementById('content').innerHTML='<iframe src="/plan/list"></iframe>'}</script>{% endblock %}

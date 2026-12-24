@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<form class="bar" id="search"><span><b>교육계획</b> &nbsp; <input id="search_month" name="month" value="{{ month }}" style="width:100px"> <button id="btn_search">조회</button> <span id="row_count">{{ rows|length }}</span>건</span>
+<div id="btn_new" class="btn" onclick="window.open('/plan/editor','_blank','width=820,height=720')"><a>추가</a></div></form>
+<table id="plan_list" data-month="{{ month }}"><thead><tr>{% for h in ["교육일","시작","종료","제목","구분","강사","장소","대상자"] %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+{% for p in rows %}<tr>{% for k in ["start_date","start_time","end_time","title","kind","trainer","place","trainee"] %}<td>{{ p[k] }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table>{% endblock %}
