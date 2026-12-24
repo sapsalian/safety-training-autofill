@@ -29,18 +29,18 @@ Registering 52 plans for one month, 11 fields each:
 
 Nothing was missing or duplicated, even when one save in ten failed or the run was stopped halfway.
 
-<sub>Measured on the included mock site; a real site responds more slowly. The time by hand is calculated from two plans re-enacted at 300 keystrokes per minute. [How it was measured](docs/DESIGN.md#측정-방법)</sub>
+<sub>Measured on the included mock site; a real site responds more slowly. The time by hand is calculated from two plans re-enacted at 300 keystrokes per minute. The video takes 40 s because it includes choosing the trainings and confirming. [How it was measured](docs/DESIGN.md#측정-방법)</sub>
 
 ## Features
 
-- **Calendar planning**: drag a training onto a day, or fill the whole month at once
-- **Reusable library**: every training you create is kept with its repeat rule
+- **One checkbox per training**: check it and the month fills in; click a day to change just that day
+- **Create once, reuse every month**: each training keeps its content and repeat rule
 - **Smart repeats**: weekdays, nth week of the month, Korean public holidays skipped
-- **Safe to rerun**: compares with the site first, so nothing is registered twice
+- **One button to register**: checks the site first, asks once, then adds only what is missing
 - **Verified results**: reads the site again after saving and reports anything that failed
-- **Easy start**: imports plans from the site or from the old Excel form
+- **Undo**: any change to the calendar or the training list can be reversed
 
-![Calendar compared with the site](docs/images/calendar.png)
+![A month of plans with one day open](docs/images/calendar.png)
 
 ## Quick start
 

@@ -39,6 +39,7 @@ class Report:
     stopped: bool = False
     failures: dict[tuple, str] = field(default_factory=dict)
     diff: Diff | None = None
+    records: list[SiteRecord] = field(default_factory=list)  # 등록을 마친 뒤 사이트에 있는 것
 
     @property
     def missing(self) -> list[Plan]:
@@ -69,7 +70,8 @@ def sync(
         progress(index, len(todo), plan, error)
 
     # 화면의 성공 문구가 아니라 목록에 실제로 있는지로 센다.
-    report.diff = compare(plans, site.fetch(year, month))
+    report.records = site.fetch(year, month)
+    report.diff = compare(plans, report.records)
     left = {plan.key for plan in report.missing}
     report.created = len(todo) - len(left)
     report.failures = {key: text for key, text in report.failures.items() if key in left}

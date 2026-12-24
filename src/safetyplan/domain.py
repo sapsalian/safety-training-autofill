@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import calendar
 from collections import defaultdict
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum
 
@@ -65,7 +65,7 @@ class Rule:
 
 @dataclass(frozen=True)
 class Template:
-    """보관함에 남는 교육 하나."""
+    """교육 목록에 남는 교육 하나."""
 
     content: Content
     rule: Rule = field(default_factory=Rule)
@@ -104,8 +104,13 @@ class SiteRecord:
         return self.day, self.start_time, self.title
 
 
+def record_of(plan: Plan) -> SiteRecord:
+    c = plan.content
+    return SiteRecord(plan.day, c.title, c.kind, c.trainer, c.start_time, c.end_time, c.place, c.trainee)
+
+
 class State(Enum):
-    NEW = "새로 등록"
+    NEW = "등록 전"
     SAME = "등록됨"
     DIFFERENT = "내용 다름"
     DUPLICATED = "중복"
@@ -156,6 +161,12 @@ def merge(current: list[Plan], added: list[Plan]) -> list[Plan]:
     return result
 
 
+def fill(current: list[Plan], template: Template, year: int, month: int) -> list[Plan]:
+    """규칙에 맞는 날을 채운다. 그 교육이 이미 있는 날은 따로 고쳤더라도 그대로 둔다."""
+    taken = {plan.day for plan in current if plan.template_id == template.id}
+    return merge(current, [plan for plan in expand(template, year, month) if plan.day not in taken])
+
+
 def same_text(left: str, right: str) -> bool:
     """사이트가 공백과 줄바꿈을 다르게 보여줘도 같은 내용으로 본다."""
     return " ".join(left.split()) == " ".join(right.split())
@@ -187,18 +198,3 @@ def compare(plans: list[Plan], records: list[SiteRecord]) -> Diff:
             items.append(Compared(plan, State.DIFFERENT if wrong else State.SAME, wrong))
     rest = [record for group in on_site.values() for record in group]
     return Diff(tuple(items), tuple(sorted(rest, key=lambda r: r.key)))
-
-
-def templates_from_site(records: list[SiteRecord], known: list[Template]) -> list[Template]:
-    """사이트에 있는 계획을 내용별로 묶어 보관함에 넣을 교육으로 바꾼다.
-
-    실행사항은 목록에 나오지 않으므로 비워 둔다.
-    """
-    groups: dict[Content, set[date]] = defaultdict(set)
-    for r in records:
-        groups[Content(r.title, r.kind, r.trainer, r.start_time, r.end_time, r.place, r.trainee)].add(r.day)
-    have = {replace(t.content, detail="", executed="선택") for t in known}
-    return [
-        Template(content, Rule(frozenset(day.weekday() for day in days)))
-        for content, days in groups.items() if content not in have
-    ]

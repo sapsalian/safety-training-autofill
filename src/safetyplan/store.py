@@ -1,4 +1,4 @@
-"""보관함, 달력, 실행 기록을 담는 SQLite 저장소."""
+"""교육 목록, 달력, 실행 기록을 담는 SQLite 저장소."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from dataclasses import asdict, replace
 from datetime import date, datetime
 from pathlib import Path
 
-from .domain import Content, Plan, Rule, Template
+from .domain import Content, Plan, Rule, SiteRecord, Template
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS templates (
@@ -23,6 +23,9 @@ CREATE INDEX IF NOT EXISTS plans_day ON plans(day);
 CREATE TABLE IF NOT EXISTS runs (
     id INTEGER PRIMARY KEY, finished_at TEXT NOT NULL, month TEXT NOT NULL,
     created INTEGER NOT NULL, already INTEGER NOT NULL, failed INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS snapshots (
+    month TEXT PRIMARY KEY, read_at TEXT NOT NULL, records TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
@@ -53,10 +56,14 @@ class Store:
     def close(self) -> None:
         self.db.close()
 
-    # 보관함
-    def templates(self) -> list[Template]:
-        rows = self.db.execute("SELECT id, content, rule FROM templates WHERE archived = 0 ORDER BY id")
-        return [Template(Content(**json.loads(c)), _rule_from_json(r), i) for i, c, r in rows]
+    # 교육 목록
+    def templates(self, also: set[int] = frozenset()) -> list[Template]:
+        """목록에 있는 교육. also에 든 것은 목록에서 지웠어도 함께 돌려준다."""
+        rows = self.db.execute("SELECT id, content, rule, archived FROM templates ORDER BY id")
+        return [
+            Template(Content(**json.loads(c)), _rule_from_json(r), i) for i, c, r, archived in rows
+            if not archived or i in also
+        ]
 
     def save_template(self, template: Template) -> Template:
         values = (_dump(asdict(template.content)), _rule_to_json(template.rule))
@@ -67,10 +74,10 @@ class Store:
             self.db.execute("UPDATE templates SET content = ?, rule = ? WHERE id = ?", (*values, template.id))
         return template
 
-    def archive_template(self, template_id: int) -> None:
-        """보관함에서만 감춘다. 지난 달력은 그대로 남는다."""
+    def archive_template(self, template_id: int, archived: bool = True) -> None:
+        """목록에서만 감춘다. 지난 달력은 그대로 남고, 되돌릴 수 있다."""
         with self.db:
-            self.db.execute("UPDATE templates SET archived = 1 WHERE id = ?", (template_id,))
+            self.db.execute("UPDATE templates SET archived = ? WHERE id = ?", (int(archived), template_id))
 
     # 달력
     def plans(self, year: int, month: int) -> list[Plan]:
@@ -89,7 +96,7 @@ class Store:
             )
 
     def used_values(self, name: str) -> list[str]:
-        """입력 추천에 쓸 예전 값. 보관함에서 지운 교육의 값도 포함한다."""
+        """입력 추천에 쓸 예전 값. 목록에서 지운 교육의 값도 포함한다."""
         if name not in Content.__dataclass_fields__:
             raise ValueError(name)
         rows = self.db.execute(
@@ -101,6 +108,24 @@ class Store:
         )
         return [value for value, _ in rows]
 
+    # 마지막으로 읽은 사이트 목록. 다시 접속하지 않아도 무엇이 등록됐는지 보여준다.
+    def save_snapshot(self, year: int, month: int, records: list[SiteRecord]) -> None:
+        rows = [{**asdict(r), "day": r.day.isoformat()} for r in records]
+        with self.db:
+            self.db.execute(
+                "INSERT OR REPLACE INTO snapshots VALUES (?, ?, ?)",
+                (f"{year:04}-{month:02}", datetime.now().isoformat(timespec="seconds"), _dump(rows)),
+            )
+
+    def snapshot(self, year: int, month: int) -> tuple[datetime, list[SiteRecord]] | None:
+        row = self.db.execute(
+            "SELECT read_at, records FROM snapshots WHERE month = ?", (f"{year:04}-{month:02}",)
+        ).fetchone()
+        if row is None:
+            return None
+        records = [SiteRecord(**{**r, "day": date.fromisoformat(r["day"])}) for r in json.loads(row[1])]
+        return datetime.fromisoformat(row[0]), records
+
     # 실행 기록과 설정
     def add_run(self, year: int, month: int, created: int, already: int, failed: int) -> None:
         with self.db:
@@ -108,12 +133,6 @@ class Store:
                 "INSERT INTO runs (finished_at, month, created, already, failed) VALUES (?, ?, ?, ?, ?)",
                 (datetime.now().isoformat(timespec="seconds"), f"{year:04}-{month:02}", created, already, failed),
             )
-
-    def last_run(self, year: int, month: int) -> tuple[str, int, int, int] | None:
-        return self.db.execute(
-            "SELECT finished_at, created, already, failed FROM runs WHERE month = ? ORDER BY id DESC LIMIT 1",
-            (f"{year:04}-{month:02}",),
-        ).fetchone()
 
     def setting(self, name: str, default: str = "") -> str:
         row = self.db.execute("SELECT value FROM settings WHERE name = ?", (name,)).fetchone()

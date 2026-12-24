@@ -1,7 +1,7 @@
 from datetime import date
 
 from safetyplan.domain import (
-    Content, Plan, Rule, SiteRecord, State, Template, compare, expand, merge, templates_from_site,
+    Content, Plan, Rule, SiteRecord, State, Template, compare, expand, fill, merge,
 )
 
 MEETING = Content("위험성 평가 회의", "회의", "현장소장", "15:00", "16:00", "회의실", "관리감독자", "고위험 작업 선별")
@@ -62,10 +62,9 @@ def test_compare_ignores_whitespace():
     assert diff.items[0].state is State.SAME
 
 
-def test_templates_from_site_groups_and_skips_known():
-    plans = expand(Template(MEETING), 2022, 8)
-    records = [on_site(p) for p in plans]
-    found = templates_from_site(records, [])
-    assert len(found) == 1
-    assert found[0].rule.weekdays == frozenset(range(6))
-    assert templates_from_site(records, [Template(MEETING)]) == []
+def test_fill_keeps_days_edited_by_hand():
+    template = Template(MEETING, Rule(frozenset({0})), id=7)
+    moved = Plan(date(2022, 8, 8), Content("위험성 평가 회의", start_time="10:00", end_time="11:00"), 7)
+    result = fill([moved], template, 2022, 8)
+    assert [p.day.day for p in result] == [8, 1, 22, 29]
+    assert result[0] is moved

@@ -30,7 +30,7 @@ The site's menu had also changed by then, so the path to the page had to be upda
 
 ### v3, December 2026: a calendar
 
-v3 combines the flexibility of v1 with the ease of v2. Plans are laid out on a calendar, and trainings are kept in a library for reuse.
+v3 combines the flexibility of v1 with the ease of v2. Plans are laid out on a calendar, and a training created once only needs a checkmark the next month.
 v3 has been tested only on a mock site; v1 and v2 are the versions used in the field.
 
 ## The hard parts

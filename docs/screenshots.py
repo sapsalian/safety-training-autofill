@@ -9,14 +9,15 @@ ROOT = Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "bench")]
 
 from after import TEMPLATES  # noqa: E402
+from PyQt6.QtGui import QPainter  # noqa: E402
 from PyQt6.QtWidgets import QApplication  # noqa: E402
 
-from safetyplan.domain import Content, Rule, SiteRecord, Template, compare  # noqa: E402
+from safetyplan.domain import Content, Rule, Template, record_of  # noqa: E402
 from safetyplan.store import Store  # noqa: E402
 from safetyplan.ui import theme  # noqa: E402
-from safetyplan.ui.dialogs import ContentDialog  # noqa: E402
 from safetyplan.ui.main_window import MainWindow  # noqa: E402
 
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs/images"
 app = QApplication([])
 app.setStyleSheet(theme.STYLE)
 store = Store(":memory:")
@@ -26,24 +27,35 @@ for template in [*TEMPLATES, Template(
 )]:
     store.save_template(template)
 window = MainWindow(store, 2022, 8)
-for row in range(3):
-    window.library.setCurrentRow(row)
-    window.place_template()
+for row in (1, 2, 3):
+    window.toggle_month(row)
+window.toggle_day(("plan", 1, next(p.key for p in window.plans if p.template_id == 1 and p.day.day == 26)))
 
 records = []
 for plan in window.plans:
-    c = plan.content
     if plan.day <= date(2022, 8, 17):
-        place = "현장 사무실" if plan.day == date(2022, 8, 17) and c.start_time == "13:00" else c.place
-        records.append(SiteRecord(plan.day, c.title, c.kind, c.trainer, c.start_time, c.end_time, place, c.trainee))
+        record = record_of(plan)
+        if plan.day == date(2022, 8, 17) and plan.template_id == 3:
+            record = replace(record, place="현장 사무실")
+        records.append(record)
 records.append(replace(records[0], day=date(2022, 8, 17), title="신규 채용자 교육", start_time="10:00", end_time="11:00"))
-window.on_compared(compare(window.plans, records), records)
-window.calendar.select(date(2022, 8, 17))
-window.library.setCurrentRow(2)
-window.ensurePolished()
-window.grab()
-window.grab().save(str(ROOT / "docs/images/calendar.png"))
+window._remember_site(records)
+window.refresh()
+window.say("")
+window.show()
+app.processEvents()
 
-template = store.templates()[2]
-dialog = ContentDialog(window, "교육 편집", template.content, template.rule, (2022, 8), store.used_values)
-dialog.grab().save(str(ROOT / "docs/images/template.png"))
+
+def with_popup(day: date, name: str) -> None:
+    """날짜 창은 별도 창이라 본 화면 위에 겹쳐 그린다."""
+    window.open_day(day)
+    app.processEvents()
+    image = window.grab()
+    painter = QPainter(image)
+    painter.drawPixmap(window.mapFromGlobal(window.popover.pos()), window.popover.grab())
+    painter.end()
+    image.save(str(OUT / f"{name}.png"))
+    window.popover.hide()
+
+
+with_popup(date(2022, 8, 17), "calendar")
