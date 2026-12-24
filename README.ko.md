@@ -1,8 +1,8 @@
 <div align="center">
 
-# safety-plan-sync
+# safety-training-autofill
 
-**건설 현장의 한 달 치 안전교육 계획을 달력으로 짜고,<br>회사 사이트에 빠진 것만 몇십 초 만에 등록합니다.**
+**건설 현장의 한 달 치 안전교육 계획을 달력으로 짜면,<br>회사 사이트에 빠진 것만 골라 자동으로 입력합니다.**
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![PyQt6](https://img.shields.io/badge/PyQt6-desktop-41CD52?logo=qt&logoColor=white)
@@ -10,7 +10,7 @@
 
 [English](README.md) | **한국어**
 
-[![손으로 넣을 때와 safety-plan-sync를 쓸 때 비교](docs/images/demo.ko.gif)](docs/images/demo.ko.mp4)
+[![손으로 넣을 때와 safety-training-autofill을 쓸 때 비교](docs/images/demo.ko.gif)](docs/images/demo.ko.mp4)
 
 <sub>양쪽 모두 10배속으로 시작하고, 앱이 끝난 뒤 남은 손 입력은 580배속입니다. 누르면 전체 영상을 볼 수 있습니다.</sub>
 
@@ -23,7 +23,7 @@
 
 한 달 치 계획 52건(한 건에 11칸)을 등록했을 때:
 
-| 손으로 | safety-plan-sync, 첫 달 | 다음 달부터 |
+| 손으로 | safety-training-autofill, 첫 달 | 다음 달부터 |
 |---|---|---|
 | 60분 30초 | **2분 57초** | **37초** |
 
@@ -61,7 +61,7 @@ python -m venv .venv
 다른 터미널에서 앱을 켭니다.
 
 ```powershell
-.venv\Scripts\safetyplan
+.venv\Scripts\safety-training-autofill
 ```
 
 ## 기술

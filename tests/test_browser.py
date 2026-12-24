@@ -6,9 +6,9 @@ import pytest
 from app import create_app
 from werkzeug.serving import make_server
 
-from safetyplan.domain import Content, Rule, Template, expand
-from safetyplan.engine import LoginFailed, sync
-from safetyplan.site import BrowserSite, load_profile
+from safety_training_autofill.domain import Content, Rule, Template, expand
+from safety_training_autofill.engine import LoginFailed, sync
+from safety_training_autofill.site import BrowserSite, load_profile
 
 pytestmark = pytest.mark.browser
 PLANS = expand(Template(Content("MSDS 교육", trainer="보건관리자", detail="첫 줄\n둘째 줄"), Rule(frozenset({0}))), 2022, 8)

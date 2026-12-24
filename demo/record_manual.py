@@ -24,7 +24,7 @@ from before import read_state, start_site, summarize  # noqa: E402
 from screencast import Screencast  # noqa: E402
 from selenium.common.exceptions import StaleElementReferenceException  # noqa: E402
 
-from safetyplan.site import BrowserSite, load_profile  # noqa: E402
+from safety_training_autofill.site import BrowserSite, load_profile  # noqa: E402
 
 KEY = 60 / 300
 MOVE, PRESS = 0.7, 0.3

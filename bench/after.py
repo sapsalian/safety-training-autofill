@@ -11,9 +11,9 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "bench")]
 
 from before import read_state, start_site, summarize  # noqa: E402
 
-from safetyplan.domain import Content, Template, expand  # noqa: E402
-from safetyplan.engine import sync  # noqa: E402
-from safetyplan.site import BrowserSite, load_profile  # noqa: E402
+from safety_training_autofill.domain import Content, Template, expand  # noqa: E402
+from safety_training_autofill.engine import sync  # noqa: E402
+from safety_training_autofill.site import BrowserSite, load_profile  # noqa: E402
 
 PORTS = {"normal": 5091, "fail": 5092, "stop": 5093}
 

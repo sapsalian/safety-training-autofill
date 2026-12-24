@@ -1,6 +1,6 @@
 from datetime import date
 
-from safetyplan.domain import (
+from safety_training_autofill.domain import (
     Content, Plan, Rule, SiteRecord, State, Template, compare, expand, fill, merge,
 )
 

@@ -1,7 +1,7 @@
 [project]
-name = "safety-plan-sync"
+name = "safety-training-autofill"
 version = "3.0.0"
-description = "건설 현장 안전교육 계획을 달력으로 짜고 사이트에 빠진 것만 등록하는 도구"
+description = "건설 현장 안전교육 계획을 달력으로 짜면 사이트에 빠진 것만 자동으로 입력하는 도구"
 requires-python = ">=3.11"
 dependencies = ["PyQt6>=6.7", "selenium>=4.20", "holidays>=0.50"]
 
@@ -9,14 +9,14 @@ dependencies = ["PyQt6>=6.7", "selenium>=4.20", "holidays>=0.50"]
 dev = ["pytest>=8", "flask>=3", "openpyxl>=3.1", "python-dateutil>=2.8", "websocket-client>=1.8"]
 
 [project.gui-scripts]
-safetyplan = "safetyplan.__main__:main"
+safety-training-autofill = "safety_training_autofill.__main__:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/safetyplan"]
+packages = ["src/safety_training_autofill"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

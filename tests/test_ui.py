@@ -13,10 +13,10 @@ from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QApplication
 from werkzeug.serving import make_server
 
-from safetyplan.domain import Content, Rule, State, Template, record_of
-from safetyplan.store import Store
-from safetyplan.ui.main_window import OFF, ON, SOME, MainWindow
-from safetyplan.ui.worker import Account
+from safety_training_autofill.domain import Content, Rule, State, Template, record_of
+from safety_training_autofill.store import Store
+from safety_training_autofill.ui.main_window import OFF, ON, SOME, MainWindow
+from safety_training_autofill.ui.worker import Account
 
 MONDAYS = Template(Content("MSDS 교육", trainer="보건관리자", place="교육장"), Rule(frozenset({0})))
 FRIDAYS = Template(Content("안전 회의", "회의", start_time="15:00", end_time="16:00"), Rule(frozenset({4})))

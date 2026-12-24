@@ -1,8 +1,8 @@
 <div align="center">
 
-# safety-plan-sync
+# safety-training-autofill
 
-**Plan a month of construction-site safety training on a calendar.<br>Register only what the company site is missing, in seconds.**
+**Plan a month of construction-site safety training on a calendar.<br>The app fills in the company site for you, adding only what is missing.**
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![PyQt6](https://img.shields.io/badge/PyQt6-desktop-41CD52?logo=qt&logoColor=white)
@@ -10,7 +10,7 @@
 
 **English** | [한국어](README.ko.md)
 
-[![Registering by hand and with safety-plan-sync, side by side](docs/images/demo.en.gif)](docs/images/demo.en.mp4)
+[![Registering by hand and with safety-training-autofill, side by side](docs/images/demo.en.gif)](docs/images/demo.en.mp4)
 
 <sub>Both sides start at 10x speed; once the app is done, the rest by hand plays at 580x. Click for the full video.</sub>
 
@@ -23,7 +23,7 @@ A ground-up redesign of **my first software with real users**: four construction
 
 Registering 52 plans for one month, 11 fields each:
 
-| By hand | safety-plan-sync, first month | From the next month on |
+| By hand | safety-training-autofill, first month | From the next month on |
 |---|---|---|
 | 60 min 30 s | **2 min 57 s** | **37 s** |
 
@@ -61,7 +61,7 @@ Start the mock site (ID `demo`, password `demo1234`):
 Start the app in another terminal:
 
 ```powershell
-.venv\Scripts\safetyplan
+.venv\Scripts\safety-training-autofill
 ```
 
 ## Built with

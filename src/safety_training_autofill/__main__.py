@@ -18,7 +18,7 @@ def main() -> None:
     parser.add_argument("--data", type=Path, help="자료 파일 위치")
     args = parser.parse_args()
     app = QApplication(sys.argv[:1])
-    app.setApplicationName("safety-plan-sync")
+    app.setApplicationName("safety-training-autofill")
     app.setStyleSheet(theme.STYLE)
     folder = Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation))
     today = date.today()

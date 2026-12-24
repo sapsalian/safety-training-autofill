@@ -1,8 +1,8 @@
 **English** | [한국어](STORY.ko.md)
 
-# The story behind safety-plan-sync
+# The story behind safety-training-autofill
 
-safety-plan-sync grew out of **my first software with real users**.
+safety-training-autofill grew out of **my first software with real users**.
 Four managers at an apartment construction site in Korea used a small automation program I wrote in 2022 for more than two years.
 In 2026 I went back to the same problem and redesigned it from scratch.
 
@@ -57,7 +57,7 @@ v2 always waited 12 seconds per plan in case a page was slow. v3 continues as so
 
 ### A site that changes
 
-The menu change between v1 and v2 meant editing code. v3 keeps menu and field locations in a [settings file](../src/safetyplan/sites/mock.json).
+The menu change between v1 and v2 meant editing code. v3 keeps menu and field locations in a [settings file](../src/safety_training_autofill/sites/mock.json).
 
 ### A site that cannot be shown
 

@@ -12,10 +12,10 @@ from after import TEMPLATES  # noqa: E402
 from PyQt6.QtGui import QPainter  # noqa: E402
 from PyQt6.QtWidgets import QApplication  # noqa: E402
 
-from safetyplan.domain import Content, Rule, Template, record_of  # noqa: E402
-from safetyplan.store import Store  # noqa: E402
-from safetyplan.ui import theme  # noqa: E402
-from safetyplan.ui.main_window import MainWindow  # noqa: E402
+from safety_training_autofill.domain import Content, Rule, Template, record_of  # noqa: E402
+from safety_training_autofill.store import Store  # noqa: E402
+from safety_training_autofill.ui import theme  # noqa: E402
+from safety_training_autofill.ui.main_window import MainWindow  # noqa: E402
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs/images"
 app = QApplication([])

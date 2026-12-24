@@ -20,9 +20,9 @@ from PyQt6.QtWidgets import QApplication, QCheckBox, QDialog, QPushButton, QWidg
 from record_manual import KEY, MAIN, MOVE, PRESS, strokes  # noqa: E402
 from screencast import Screencast  # noqa: E402
 
-from safetyplan.store import Store  # noqa: E402
-from safetyplan.ui import theme, worker  # noqa: E402
-from safetyplan.ui.main_window import MainWindow  # noqa: E402
+from safety_training_autofill.store import Store  # noqa: E402
+from safety_training_autofill.ui import theme, worker  # noqa: E402
+from safety_training_autofill.ui.main_window import MainWindow  # noqa: E402
 
 PORT = 5102
 casts: list[Screencast] = []

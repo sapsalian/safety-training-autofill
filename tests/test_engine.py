@@ -1,7 +1,7 @@
 """가짜 사이트로 저장 실패, 응답 없음, 중단을 재현한다."""
 
-from safetyplan.domain import Content, SiteRecord, Template, expand
-from safetyplan.engine import SaveRejected, SaveUnknown, sync
+from safety_training_autofill.domain import Content, SiteRecord, Template, expand
+from safety_training_autofill.engine import SaveRejected, SaveUnknown, sync
 
 PLANS = expand(Template(Content("MSDS 교육", trainer="보건관리자")), 2022, 8)
 

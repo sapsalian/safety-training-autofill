@@ -1,7 +1,7 @@
 from datetime import date
 
-from safetyplan.domain import Content, Rule, Template, expand, record_of
-from safetyplan.store import Store
+from safety_training_autofill.domain import Content, Rule, Template, expand, record_of
+from safety_training_autofill.store import Store
 
 
 def test_template_and_month_round_trip(tmp_path):
