@@ -1,0 +1,11 @@
+{
+  "version": "v3",
+  "scenario": "fail",
+  "speed": 1,
+  "seconds": 35.9,
+  "needed": 52,
+  "registered": 52,
+  "missing": 0,
+  "duplicated": 0,
+  "on_holiday": 0
+}

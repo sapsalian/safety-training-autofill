@@ -43,7 +43,7 @@ def summarize(plans: list) -> dict:
 def start_site(port: int, *extra: str) -> subprocess.Popen:
     site = subprocess.Popen(
         [sys.executable, ROOT / "mock_site/app.py", "--port", str(port), "--latency", "0.05", *extra],
-        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
     )
     site.stdout.readline()
     return site

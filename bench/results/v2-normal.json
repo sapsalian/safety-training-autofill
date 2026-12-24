@@ -1,0 +1,11 @@
+{
+  "version": "v2",
+  "scenario": "normal",
+  "speed": 20.0,
+  "seconds": 703.5,
+  "needed": 52,
+  "registered": 54,
+  "missing": 0,
+  "duplicated": 0,
+  "on_holiday": 2
+}
