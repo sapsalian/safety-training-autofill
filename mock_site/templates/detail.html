@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}교육계획 상세{% endblock %}{% block body %}<div style="padding:16px"><h2 style="margin-bottom:12px">교육계획 상세</h2>
+<table class="grid">{% for k, h in [("title","제목"),("kind","교육구분"),("trainer","강사"),("start_date","시작일"),("end_date","종료일"),("start_time","시작시간"),("end_time","종료시간"),("place","장소"),("trainee","대상자"),("detail","실행사항"),("executed","실행구분"),("saved_at","등록일시")] %}
+<tr><th style="width:110px;border-top:1px solid #d3dae1">{{ h }}</th><td class="l" style="white-space:pre-wrap">{{ plan[k] }}</td></tr>{% endfor %}</table></div>{% endblock %}

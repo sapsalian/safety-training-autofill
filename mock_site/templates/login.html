@@ -1,9 +1,17 @@
-{% extends "base.html" %}{% block body %}
-<div class="mock">시연용 모의 사이트입니다. 아이디 demo, 비밀번호 demo1234</div>
-<form method="post" style="width:320px;margin:120px auto;background:#fff;padding:28px;border:1px solid #d5dbe2">
-<h1 style="font-size:20px;margin:0 0 18px">안전관리 시스템</h1>
-<p><input name="id" placeholder="아이디" autocomplete="off"></p>
-<p><input name="pw" type="password" placeholder="비밀번호"></p>
-<p id="login_error" style="color:#b3261e">{{ error }}</p>
-<div class="btn" style="margin:0;width:100%;text-align:center"><a class="login-button" onclick="document.forms[0].submit()">로그인</a></div>
-</form>{% endblock %}
+{% extends "base.html" %}{% block head %}<style>
+body{background:#dfe6ed;height:100vh;display:flex;flex-direction:column}
+.box{margin:auto;width:760px;height:380px;display:flex;background:#fff;box-shadow:0 2px 14px rgba(30,50,70,.18)}
+.side{width:360px;background:#27435f;color:#fff;padding:38px 34px;position:relative;overflow:hidden}
+.side b{font-size:22px;line-height:1.45;display:block}.side svg{position:absolute;left:0;bottom:0}
+form{flex:1;padding:58px 44px 0}form input{height:38px;padding:0 12px;margin-bottom:9px;font-size:13px}
+.go a{display:block;background:#2f5f92;color:#fff;text-align:center;line-height:40px;cursor:pointer;font-size:14px;font-weight:600}
+</style>{% endblock %}{% block body %}
+<div class="mock">시연용 모의 사이트입니다. 실제 회사와 관계가 없습니다. 아이디 demo, 비밀번호 demo1234</div>
+<div class="box"><div class="side"><span style="opacity:.75">모의건설</span><b>안전보건<br>관리시스템</b>
+<svg width="360" height="170" viewBox="0 0 360 170" fill="none" stroke="#5f7f9f" stroke-width="2"><path d="M30 170V70h70v100M30 95h70M30 120h70M30 145h70M53 70v100M77 70v100M120 170V40h80v130M120 65h80M120 90h80M120 115h80M120 140h80M147 40v130M173 40v130M260 170V12M272 170V12M260 30l12 14-12 14 12 14-12 14 12 14-12 14 12 14-12 14M170 22h180M266 2l-90 20M266 2l78 20M200 22v26"/></svg></div>
+<form method="post"><h1 style="font-size:17px;margin:0 0 18px">로그인</h1>
+<input name="id" placeholder="아이디" autocomplete="off"><input name="pw" type="password" placeholder="비밀번호">
+<div id="login_error" style="color:#b3261e;min-height:20px;margin-bottom:6px">{{ error }}</div>
+<div class="go"><a class="login-button" onclick="document.forms[0].submit()">로그인</a></div>
+<p style="color:#7a8794;margin-top:20px">비밀번호를 5회 잘못 입력하면 계정이 잠깁니다.<br>문의: 전산팀 (내선 0000)</p></form></div>
+<script>document.forms[0].addEventListener('keydown',e=>{if(e.key==='Enter')document.forms[0].submit()})</script>{% endblock %}

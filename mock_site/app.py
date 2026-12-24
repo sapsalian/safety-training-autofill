@@ -6,11 +6,16 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import threading
 import time
+from datetime import date, timedelta
+from pathlib import Path
 
 from flask import Flask, abort, jsonify, redirect, render_template, request, session
+
+import sample
 
 FIELDS = (
     "title", "kind", "trainer", "start_date", "end_date",
@@ -30,10 +35,11 @@ def normalize_date(text: str) -> str:
 def create_app(
     menu: str = "left", latency: float = 0.2, fail_every: int = 0,
     hang_every: int = 0, hang_seconds: float = 8.0,
+    data: Path | None = None,
 ) -> Flask:
     app = Flask(__name__)
     app.secret_key = "mock-site-only"
-    plans: list[dict] = []
+    plans: list[dict] = json.loads(data.read_text(encoding="utf-8")) if data and data.exists() else []
     attempts = {"save": 0}
     lock = threading.Lock()
 
@@ -55,11 +61,34 @@ def create_app(
             error = "아이디 또는 비밀번호가 올바르지 않습니다."
         return render_template("login.html", error=error)
 
+    @app.get("/logout")
+    def logout():
+        session.clear()
+        return redirect("/login")
+
     @app.get("/main")
     def main():
         if "user" not in session:
             return redirect("/login")
-        return render_template("main.html", menu=menu)
+        return render_template("main.html", menu=menu, tops=sample.MENU, old_menu=sample.OLD_MENU)
+
+    @app.get("/home")
+    def home():
+        require_login()
+        today = date.today()
+        with lock:
+            coming = [p for p in plans if p["start_date"] >= f"{today:%Y/%m/%d}"]
+        coming.sort(key=lambda p: (p["start_date"], p["start_time"]))
+        week = [(d := today + timedelta(days=n), sum(p["start_date"] == f"{d:%Y/%m/%d}" for p in coming)) for n in range(7)]
+        return render_template("home.html", today=today, coming=coming[:6], week=week, **sample.home(today))
+
+    @app.get("/page/<name>")
+    def page(name: str):
+        require_login()
+        if name not in sample.PAGES:
+            abort(404)
+        columns, rows = sample.page(name, date.today())
+        return render_template("page.html", name=name, columns=columns, rows=rows)
 
     @app.get("/plan/list")
     def plan_list():
@@ -68,8 +97,19 @@ def create_app(
         prefix = month.replace("-", "/")
         with lock:
             rows = [p for p in plans if p["start_date"].startswith(prefix)]
+        kind, word = request.args.get("kind", ""), request.args.get("word", "").strip()
+        rows = [p for p in rows if (not kind or p["kind"] == kind) and word in p["title"]]
         rows.sort(key=lambda p: (p["start_date"], p["start_time"], p["id"]))
-        return render_template("list.html", rows=rows, month=month)
+        return render_template("list.html", rows=rows, month=month, kind=kind, word=word)
+
+    @app.get("/plan/<int:plan_id>")
+    def detail(plan_id: int):
+        require_login()
+        with lock:
+            found = next((p for p in plans if p["id"] == plan_id), None)
+        if found is None:
+            abort(404)
+        return render_template("detail.html", plan=found)
 
     @app.get("/plan/editor")
     def editor():
@@ -95,8 +135,12 @@ def create_app(
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
         with lock:
-            plan["id"] = len(plans) + 1
+            plan["id"] = max((p["id"] for p in plans), default=0) + 1
+            plan["saved_at"] = time.strftime("%Y/%m/%d %H:%M")
             plans.append(plan)
+            if data:
+                data.parent.mkdir(parents=True, exist_ok=True)
+                data.write_text(json.dumps(plans, ensure_ascii=False, indent=1), encoding="utf-8")
         if hang_every and count % hang_every == 0:
             time.sleep(hang_seconds)  # 저장은 됐지만 응답만 늦는 상황
         return jsonify(id=plan["id"])
@@ -116,8 +160,9 @@ def main() -> None:
     parser.add_argument("--latency", type=float, default=0.2)
     parser.add_argument("--fail-every", type=int, default=0, help="N번째 저장마다 실패")
     parser.add_argument("--hang-every", type=int, default=0, help="N번째 저장마다 응답 지연")
+    parser.add_argument("--data", type=Path, help="등록한 계획을 남길 파일. 없으면 끌 때 사라진다")
     args = parser.parse_args()
-    app = create_app(args.menu, args.latency, args.fail_every, args.hang_every)
+    app = create_app(args.menu, args.latency, args.fail_every, args.hang_every, data=args.data)
     print(f"http://127.0.0.1:{args.port}  (아이디 demo / 비밀번호 demo1234)", flush=True)
     app.run("127.0.0.1", args.port, threaded=True)
 

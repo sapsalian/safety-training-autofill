@@ -1,6 +1,16 @@
-{% extends "base.html" %}{% block body %}
-<form class="bar" id="search"><span><b>교육계획</b> &nbsp; <input id="search_month" name="month" value="{{ month }}" style="width:100px"> <button id="btn_search">조회</button> <span id="row_count">{{ rows|length }}</span>건</span>
-<div id="btn_new" class="btn" onclick="window.open('/plan/editor','_blank','width=820,height=720')"><a>추가</a></div></form>
-<table id="plan_list" data-month="{{ month }}"><thead><tr>{% for h in ["교육일","시작","종료","제목","구분","강사","장소","대상자"] %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
-{% for p in rows %}<tr>{% for k in ["start_date","start_time","end_time","title","kind","trainer","place","trainee"] %}<td>{{ p[k] }}</td>{% endfor %}</tr>{% endfor %}
-</tbody></table>{% endblock %}
+{% extends "base.html" %}{% block head %}<style>
+body{padding:14px 16px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cond{border:1px solid #c6d0da;background:#f4f7fa;padding:8px 12px;display:flex;gap:8px;align-items:center;margin-bottom:12px}.cond label{font-weight:600;margin-left:12px}
+#plan_list{table-layout:fixed}#plan_list tbody{counter-reset:n}#plan_list tbody tr{counter-increment:n;cursor:pointer}
+</style>{% endblock %}{% block body %}
+<div class="top"><h2>교육계획</h2><span style="color:#7a8794">홈 &gt; 교육관리 &gt; 교육계획</span></div>
+<form class="cond"><label style="margin:0">교육월</label><input id="search_month" name="month" value="{{ month }}" style="width:84px" autocomplete="off">
+<label>교육구분</label><select name="kind" style="width:90px"><option value="">전체</option>{% for k in ["교육","회의"] %}<option {{ "selected" if k == kind }}>{{ k }}</option>{% endfor %}</select>
+<label>제목</label><input name="word" value="{{ word }}" style="width:170px" autocomplete="off">
+<span class="btn main" style="margin-left:auto"><button id="btn_search">조회</button></span></form>
+<div class="top" style="margin-bottom:6px"><span>총 <b id="row_count" style="color:#1f4f80">{{ rows|length }}</b>건</span>
+<div id="btn_new" class="btn main" onclick="window.open('/plan/editor','_blank','width=860,height=640')"><a>추가</a></div></div>
+<table id="plan_list" class="grid" data-month="{{ month }}"><colgroup>{% for w in [88,50,50,"",60,150,130,"",64,112] %}<col {% if w %}style="width:{{ w }}px"{% endif %}>{% endfor %}</colgroup>
+<thead><tr>{% for h in ["교육일","시작","종료","제목","구분","강사","장소","대상자","실행","등록일시"] %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+{% for p in rows %}<tr onclick="window.open('/plan/{{ p.id }}','_blank','width=860,height=560')">{% for k in ["start_date","start_time","end_time","title","kind","trainer","place","trainee"] %}<td {% if k in ["title","trainee"] %}class="l"{% endif %}>{{ p[k] }}</td>{% endfor %}<td>{{ "미입력" if p.executed == "선택" else p.executed }}</td><td>{{ p.saved_at }}</td></tr>{% endfor %}
+</tbody></table>{% if not rows %}<div class="none">조회된 자료가 없습니다.</div>{% endif %}{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block head %}<style>
+body{padding:16px;background:#f5f7f9}.fig{display:flex;gap:12px;margin-bottom:14px}.fig div{flex:1;background:#fff;border:1px solid #d3dae1;padding:11px 16px}
+.fig b{font-size:23px;color:#1f4f80;margin-right:3px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#fff;border:1px solid #d3dae1;padding:13px 14px}
+.card h2{margin-bottom:10px;font-size:13px}.week{display:flex}.week div{flex:1;text-align:center;border:1px solid #d3dae1;margin-left:-1px;padding:6px 0}.week b{display:block;font-size:16px;color:#1f4f80}
+</style>{% endblock %}{% block body %}
+<div class="fig">{% for name, value, unit in figures %}<div>{{ name }}<br><b>{{ value }}</b>{{ unit }}</div>{% endfor %}</div>
+<div class="two"><div class="card"><h2>공지사항</h2><table class="grid"><tbody>{% for r in notices %}<tr><td class="l">{{ r[2] }}</td><td style="width:90px">{{ r[0] }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>7일간 교육계획</h2><div class="week">{% for day, count in week %}<div>{{ day.month }}/{{ day.day }}<b>{{ count }}</b></div>{% endfor %}</div>
+{% if coming %}<table class="grid" style="margin-top:10px"><tbody>{% for p in coming[:4] %}<tr><td style="width:90px">{{ p.start_date }}</td><td style="width:60px">{{ p.start_time }}</td><td class="l">{{ p.title }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p style="color:#7a8794;text-align:center;margin:26px 0 0">등록된 교육계획이 없습니다.</p>{% endif %}</div>
+<div class="card" style="grid-column:span 2"><h2>오늘의 위험성평가</h2><table class="grid"><thead><tr>{% for h in ["평가일","공종","위험요인","등급","감소대책","상태"] %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in risks %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></div>{% endblock %}

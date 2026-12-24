@@ -1,9 +1,20 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>모의 안전관리 시스템</title>
+<html lang="ko"><head><meta charset="utf-8"><title>{% block title %}모의건설 안전보건관리시스템{% endblock %}</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:13px "Malgun Gothic",sans-serif;color:#26313d;background:#f1f3f6}
-input,select,textarea{font:inherit;border:1px solid #b9c2cd;border-radius:2px;padding:5px 7px;width:100%}
-.btn{display:inline-block;background:#2d5b8c;border-radius:2px;margin-left:4px}.btn a{display:block;color:#fff;padding:6px 14px;text-decoration:none;cursor:pointer}
-table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #d5dbe2;padding:6px 8px;text-align:left}th{background:#e6ebf1;font-weight:600}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}.mock{background:#fff4ce;padding:5px 14px;font-size:12px}
+*{box-sizing:border-box}
+body{margin:0;font:12px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#2b3440;background:#fff;letter-spacing:-.2px}
+input,select,textarea,button{font:inherit;letter-spacing:inherit;color:inherit}
+input,select,textarea{border:1px solid #bcc5cf;border-radius:0;padding:3px 6px;width:100%;height:26px;background:#fff}
+textarea{height:auto;resize:none}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#2a6fb0;background:#fbfdff}
+.btn{display:inline-block;background:#fff;border:1px solid #9aa7b5;margin-left:4px;height:26px;vertical-align:middle}
+.btn a,.btn button{display:block;padding:2px 13px;height:24px;line-height:20px;text-decoration:none;cursor:pointer;border:0;background:none}
+.btn:hover{border-color:#2a6fb0}.btn.main{background:#2f5f92;border-color:#2f5f92}.btn.main a,.btn.main button{color:#fff}
+table{border-collapse:collapse;width:100%}
+.grid th,.grid td{border:1px solid #d3dae1;padding:4px 8px;height:27px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid th{background:#e9eef4;font-weight:600;color:#3c4a59;border-top:2px solid #54718f}
+.grid td.l{text-align:left}.grid tbody tr:nth-child(even){background:#f8fafc}.grid tbody tr:hover{background:#e8f1fa}
+.none{border:1px solid #d3dae1;border-top:0;text-align:center;padding:46px;color:#7a8794}
+.mock{background:#fff6d8;border-bottom:1px solid #ecdca4;color:#6d5a1d;padding:2px 14px;font-size:11px;height:22px}
+h2{font-size:15px;margin:0;padding-left:9px;border-left:4px solid #2f5f92;line-height:18px}
 </style>{% block head %}{% endblock %}</head><body>{% block body %}{% endblock %}</body></html>
