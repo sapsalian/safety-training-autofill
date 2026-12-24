@@ -1,101 +1,77 @@
+<div align="center">
+
 # safety-plan-sync
 
-건설 현장의 안전교육 계획을 달력으로 짜고, 회사 사이트에 **빠진 것만** 등록하는 데스크톱 도구.
+**Plan a month of construction-site safety training on a calendar.<br>Register only what the company site is missing, in seconds.**
 
-한 아파트 건설 현장에서 관리자 4명이 2년 넘게 쓴 자동화 프로그램(v1, v2)을 다시 설계했다.
-v3은 모의 사이트에서만 검증했고, 현장에서 쓰인 것은 v2까지다.
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![PyQt6](https://img.shields.io/badge/PyQt6-desktop-41CD52?logo=qt&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-Edge-43B02A?logo=selenium&logoColor=white)
 
-![한 달 계획과 사이트 비교 결과](docs/images/calendar.png)
+**English** | [한국어](README.ko.md)
 
-## 왜 만들었나
+[![Registering by hand and with safety-plan-sync, side by side](docs/images/demo.en.gif)](docs/images/demo.en.mp4)
 
-관리자는 매달 다음 달의 안전교육 계획을 사이트에 등록해야 했다.
-한 건마다 추가 버튼을 누르고 11칸을 채운다. 예전 계획을 불러오는 기능이 없어 50건이 넘는 계획을 매번 새로 입력했고,
-현장에서는 몇 시간씩 걸렸다고 했다.
+<sub>Shown at 4x speed. Click for the full video.</sub>
 
-여기서 등록하는 것은 교육을 실시했다는 기록이 아니라 앞으로의 **계획**이다.
+</div>
 
-## 발전 과정
+A ground-up redesign of **my first software with real users**: four construction-site managers in Korea used the original for more than two years.
+**[Read the story: how it evolved and what was hard →](docs/STORY.md)**
 
-| | 방식 | 남은 문제 |
-|---|---|---|
-| [v1](legacy/v1/autoadd.py) 2022.02 | 엑셀에 적은 계획을 입력 | 날짜마다 10줄씩 직접 적어야 함 |
-| [v2](legacy/v2/autoadd.py) 2022.07 | 연·월만 묻고 한 달 치를 입력 | 교육 종류가 코드에 고정, 끊기면 중복 |
-| v3 | 달력에서 짜고 사이트와 비교해 빠진 것만 등록 | |
+## Results
 
-v1은 소스가 없어져서 배포했던 exe의 바이트코드에서 복원했다.
-복원한 코드를 다시 컴파일하면 원본과 명령 491개가 모두 일치한다.
+Registering 52 plans for one month, 11 fields each:
 
-## v3에서 바뀐 생각
+| By hand | safety-plan-sync |
+|---|---|
+| about 61 min | **34 s** |
 
-v1과 v2는 "이 계획들을 입력하라"를 차례로 실행했다. 어디까지 했는지 몰라서, 끊기면 처음부터 다시 넣었다.
+Nothing was missing or duplicated, even when one save in ten failed or the run was stopped halfway.
 
-v3은 달력과 사이트 목록을 **비교해서 차이만 채우고, 끝나면 사이트를 다시 읽는다.**
-이 비교 하나로 중복 방지, 이어서 실행, 저장 확인이 함께 해결된다. 자세한 내용은 [설계 문서](docs/DESIGN.md)에 있다.
+<sub>Measured on the included mock site; a real site responds more slowly. The time by hand is calculated from two plans re-enacted at 300 keystrokes per minute. [How it was measured](docs/DESIGN.md#측정-방법)</sub>
 
-## 전후 비교
+## Features
 
-2022년 8월, 필요한 계획 52건(일요일과 광복절 제외, 하루 2건)을 같은 모의 사이트에 등록한 결과다.
+- **Calendar planning**: drag a training onto a day, or fill the whole month at once
+- **Reusable library**: every training you create is kept with its repeat rule
+- **Smart repeats**: weekdays, nth week of the month, Korean public holidays skipped
+- **Safe to rerun**: compares with the site first, so nothing is registered twice
+- **Verified results**: reads the site again after saving and reports anything that failed
+- **Easy start**: imports plans from the site or from the old Excel form
 
-| 상황 | | 걸린 시간 | 누락 | 중복 | 공휴일에 등록 |
-|---|---|---|---|---|---|
-| 정상 | v2 | 11분 44초 | 0 | 0 | 2 |
-|  | v3 | 33초 | 0 | 0 | 0 |
-| 저장 10번 중 1번 실패 | v2 | 11분 44초* | 4 | 0 | 1 |
-|  | v3 | 36초 | 0 | 0 | 0 |
-| 20건 뒤 끊겨 다시 실행 | v2 | 16분 23초* | 0 | 20 | 3 |
-|  | v3 | 37초 | 0 | 0 | 0 |
+![Calendar compared with the site](docs/images/calendar.png)
 
-- v2는 코드를 고치지 않고 실행했다. 입력 창과 드라이버 설치만 측정 도구가 대신했다.
-- *표시한 시간은 고정 대기를 1/20로 줄여 실행한 뒤 원래 대기 시간을 더한 값이다. 나머지는 실제로 잰 시간이다.
-- 정상 상황의 v2는 두 방법으로 모두 재서 환산값이 맞는지 확인했다(실제 703.8초, 환산 703.5초).
-- 모의 사이트는 응답이 빠르다. 실제 사이트에서는 v3도 이보다 오래 걸린다.
-- 한 번씩 잰 값이다.
+## Quick start
 
-## 기능
-
-- **보관함**: 한 번 만든 교육이 반복 규칙과 함께 남아 다음 달에 골라 쓴다.
-- **반복 규칙**: 요일, 매달 몇 번째, 공휴일 제외(대체공휴일 포함)
-- **지난달과 같게**: 지난달에 쓴 교육을 이번 달 날짜에 맞춰 배치한다.
-- **하루만 고치기**: 날짜로 끌어다 놓거나 그날 계획만 편집한다.
-- **가져오기**: 사이트에 이미 있는 계획, v1 엑셀 양식
-- **결과 저장**: 비교 결과와 실패 이유를 엑셀로 남긴다.
-
-사이트의 기존 자료는 고치거나 지우지 않는다. 비밀번호는 저장하지 않는다.
-
-## 실행
-
-Windows와 Microsoft Edge가 필요하다.
+Requires Windows and Microsoft Edge.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip install -e ".[dev]"
 ```
 
-모의 사이트를 켠다. 아이디는 `demo`, 비밀번호는 `demo1234`다.
+Start the mock site (ID `demo`, password `demo1234`):
 
 ```powershell
 .venv\Scripts\python mock_site\app.py
 ```
 
-다른 터미널에서 프로그램을 켠다.
+Start the app in another terminal:
 
 ```powershell
 .venv\Scripts\safetyplan
 ```
 
-모의 사이트에 `--fail-every 5`를 붙이면 저장이 5번에 한 번 실패한다.
+## Built with
 
-## 테스트
+| | |
+|---|---|
+| Desktop app | PyQt6, SQLite |
+| Browser automation | Selenium, Microsoft Edge |
+| Mock site | Flask, with failures and delays on demand |
+| Tests | pytest, including runs in a real browser |
 
 ```powershell
 .venv\Scripts\python -m pytest
-.venv\Scripts\python -m pytest -m "not browser"
 ```
-
-두 번째 줄은 브라우저를 띄우지 않는 테스트만 실행한다.
-전후 비교는 `bench/before.py`와 `bench/after.py`로 다시 잴 수 있다.
-
-## 공개하면서 바꾼 것
-
-실제 사이트 주소는 `example.com`으로 바꿨다. 옛 코드에 남은 메뉴와 칸 위치는 그대로 두었다.

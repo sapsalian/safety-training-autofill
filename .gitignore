@@ -8,3 +8,4 @@ build/
 dist/
 *.exe
 bench/runs/
+/demo/raw/
