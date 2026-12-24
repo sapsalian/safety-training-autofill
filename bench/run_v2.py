@@ -81,8 +81,6 @@ try:
     exec(compile(source, "autoadd.py", "exec"), scope)
 except Stopped:
     pass
-except Stopped:
-    pass
 except Exception:
     print('page:', drivers[-1].current_url, file=sys.stderr)
     raise

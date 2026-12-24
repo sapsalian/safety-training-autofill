@@ -12,7 +12,9 @@ import websocket
 class Screencast:
     """debugger 주소에 붙어 새로 열리는 창까지 알아서 녹화한다."""
 
-    def __init__(self, debugger: str) -> None:
+    def __init__(self, debugger: str, gap: float = 0) -> None:
+        """gap초보다 촘촘한 장면은 버린다."""
+        self.gap = gap
         # localhost로 두면 IPv6를 먼저 시도하다 몇 초를 버린다
         self.debugger = debugger.replace("localhost", "127.0.0.1")
         self.frames: dict[str, list[tuple[float, bytes]]] = {"main": [], "editor": []}
@@ -51,7 +53,9 @@ class Screencast:
                     continue
                 if message.get("method") == "Page.screencastFrame":
                     params = message["params"]
-                    self.frames[name].append((time.perf_counter(), base64.b64decode(params["data"])))
+                    now = time.perf_counter()
+                    if not self.frames[name] or now - self.frames[name][-1][0] >= self.gap:
+                        self.frames[name].append((now, base64.b64decode(params["data"])))
                     socket.send(json.dumps({"id": 3, "method": "Page.screencastFrameAck",
                                             "params": {"sessionId": params["sessionId"]}}))
         except (websocket.WebSocketException, OSError):  # 창이 닫히면 끝낸다

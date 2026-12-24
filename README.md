@@ -12,7 +12,7 @@
 
 [![Registering by hand and with safety-plan-sync, side by side](docs/images/demo.en.gif)](docs/images/demo.en.mp4)
 
-<sub>Shown at 4x speed. Click for the full video.</sub>
+<sub>Both sides start at 10x speed; once the app is done, the rest by hand plays at 580x. Click for the full video.</sub>
 
 </div>
 
@@ -23,13 +23,14 @@ A ground-up redesign of **my first software with real users**: four construction
 
 Registering 52 plans for one month, 11 fields each:
 
-| By hand | safety-plan-sync |
-|---|---|
-| about 61 min | **34 s** |
+| By hand | safety-plan-sync, first month | From the next month on |
+|---|---|---|
+| 60 min 30 s | **2 min 57 s** | **37 s** |
 
+The first month includes typing in the two trainings once. When the app finished, only 2 of 52 plans were done by hand.
 Nothing was missing or duplicated, even when one save in ten failed or the run was stopped halfway.
 
-<sub>Measured on the included mock site; a real site responds more slowly. The time by hand is calculated from two plans re-enacted at 300 keystrokes per minute. The video takes 40 s because it includes choosing the trainings and confirming. [How it was measured](docs/DESIGN.md#측정-방법)</sub>
+<sub>Measured on the included mock site; a real site responds more slowly. Both sides are re-enacted at 300 keystrokes per minute. The next month had 46 plans. [How it was measured](docs/DESIGN.md#측정-방법)</sub>
 
 ## Features
 
