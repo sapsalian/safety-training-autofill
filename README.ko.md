@@ -34,7 +34,7 @@
 
 ### 전체 영상
 
-https://github.com/user-attachments/assets/41fe5663-383c-413d-a7b0-918368ec82a1
+https://github.com/user-attachments/assets/591fe76e-d7b1-4655-b88a-0b9cfba1410c
 
 ## 주요 기능
 

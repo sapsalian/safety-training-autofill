@@ -34,7 +34,7 @@ Nothing was missing or duplicated, even when one save in ten failed or the run w
 
 ### Full video
 
-https://github.com/user-attachments/assets/ecb63745-7984-420f-8547-e509dc289dea
+https://github.com/user-attachments/assets/ca8bb4ab-c3bb-4e33-8e99-6046a8b7a9fc
 
 ## Features
 
