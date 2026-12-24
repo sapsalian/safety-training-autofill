@@ -4,6 +4,7 @@ import threading
 
 import pytest
 from app import create_app
+from selenium.common.exceptions import StaleElementReferenceException
 from werkzeug.serving import make_server
 
 from safety_training_autofill.domain import Content, Rule, Template, expand
@@ -55,6 +56,27 @@ def test_hanging_answer_does_not_duplicate(open_site):
     site.login("demo", "demo1234")
     assert sync(site, PLANS, 2022, 8).failures == {}
     assert (len(state()["plans"]), state()["save_attempts"]) == (4, 4)
+
+
+def test_login_survives_page_change_while_reading_error(open_site, monkeypatch):
+    """로그인 화면의 오류 칸을 찾은 직후 다음 화면으로 넘어가도 로그인은 이어진다."""
+    site, _ = open_site()
+    find, raced = site.driver.find_elements, []
+
+    class Gone:
+        @property
+        def text(self):
+            raced.append(True)
+            raise StaleElementReferenceException
+
+    def racing(by, selector):
+        if raced:
+            return find(by, selector)
+        return [Gone()] if selector == site.profile["login"]["error"] else []
+
+    monkeypatch.setattr(site.driver, "find_elements", racing)
+    site.login("demo", "demo1234")
+    assert raced
 
 
 def test_wrong_password(open_site):

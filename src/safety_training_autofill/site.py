@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from selenium import webdriver
-from selenium.common.exceptions import TimeoutException, WebDriverException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException, WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as ec
 from selenium.webdriver.support.select import Select
@@ -61,8 +61,11 @@ class BrowserSite:
         def outcome(driver):
             if driver.find_elements(CSS, first_menu):
                 return "ok"
-            errors = driver.find_elements(CSS, login["error"])
-            return errors[0].text if errors and errors[0].text else False
+            try:
+                errors = driver.find_elements(CSS, login["error"])
+                return errors[0].text if errors and errors[0].text else False
+            except StaleElementReferenceException:  # 찾은 직후 다음 화면으로 넘어갔다
+                return False
 
         try:
             result = self.wait.until(outcome)
