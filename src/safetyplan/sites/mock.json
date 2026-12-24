@@ -1,0 +1,43 @@
+{
+  "name": "모의 사이트",
+  "login_path": "/login",
+  "login": {
+    "user": "[placeholder='아이디']",
+    "password": "[placeholder='비밀번호']",
+    "submit": "a.login-button",
+    "error": "#login_error"
+  },
+  "menu": [
+    "#sidebar > div:nth-child(7) > span > span.menu-name",
+    "#sidebar > div:nth-child(7) > div > div:nth-child(2)"
+  ],
+  "frame": "iframe",
+  "list": {
+    "month": "#search_month",
+    "search": "#btn_search",
+    "table": "#plan_list",
+    "month_attribute": "data-month",
+    "rows": "#plan_list tbody tr",
+    "columns": ["day", "start_time", "end_time", "title", "kind", "trainer", "place", "trainee"]
+  },
+  "open_editor": "#btn_new",
+  "editor": {
+    "new": "#btn_new > a",
+    "save": "#btn_save",
+    "message": "#save_message",
+    "state_attribute": "data-state",
+    "fields": {
+      "title": "#plan_title > input",
+      "kind": "#plan_kind > select",
+      "trainer": "#plan_trainer > input",
+      "start_date": "#plan_start_date > input",
+      "end_date": "#plan_end_date > input",
+      "start_time": "#plan_start_time > input",
+      "end_time": "#plan_end_time > input",
+      "place": "#plan_place > input",
+      "trainee": "#plan_trainee > input",
+      "detail": "#plan_detail > textarea",
+      "executed": "#plan_executed > select"
+    }
+  }
+}
