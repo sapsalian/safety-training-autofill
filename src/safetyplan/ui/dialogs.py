@@ -55,6 +55,8 @@ class ContentDialog(QDialog):
         self.end = QTimeEdit(QTime.fromString(content.end_time, "HH:mm"))
         for box in (self.start, self.end):
             box.setDisplayFormat("HH:mm")
+            box.setButtonSymbols(QTimeEdit.ButtonSymbols.NoButtons)
+            box.setFixedWidth(70)
         self.detail = QTextEdit()
         self.detail.setPlainText(content.detail)
         self.detail.setFixedHeight(84)
@@ -84,7 +86,7 @@ class ContentDialog(QDialog):
             self.preview = QLabel()
             self.preview.setObjectName("muted")
             form.addRow("요일", self._row(self.weekdays))
-            form.addRow("몇 번째 주", self._row(self.weeks))
+            form.addRow("매달 몇 번째", self._row(self.weeks))
             form.addRow("", self.skip)
             form.addRow("", self.preview)
 

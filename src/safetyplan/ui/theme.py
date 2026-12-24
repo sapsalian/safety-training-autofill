@@ -1,6 +1,10 @@
 """색과 스타일. 상태 색은 상태에만 쓰고, 교육 구분은 왼쪽 띠 색으로 한다."""
 
+from pathlib import Path
+
 from ..domain import State
+
+ARROW = (Path(__file__).parent / "arrow.svg").as_posix()
 
 INK = "#1f2933"
 MUTED = "#66727f"
@@ -35,6 +39,8 @@ QPushButton#primary:disabled {{ background: #a9bdd3; border-color: #a9bdd3; }}
 QToolButton::menu-indicator {{ image: none; }}
 QLineEdit, QTextEdit, QComboBox, QTimeEdit {{ background: {PAPER}; border: 1px solid #c3cad2; border-radius: 4px; padding: 5px 7px; }}
 QLineEdit:focus, QTextEdit:focus, QComboBox:focus, QTimeEdit:focus {{ border-color: {ACCENT}; }}
+QComboBox::drop-down {{ border: 0; width: 24px; }}
+QComboBox::down-arrow {{ image: url("{ARROW}"); width: 12px; height: 12px; }}
 QListWidget {{ background: {PAPER}; border: 1px solid {LINE}; border-radius: 4px; outline: 0; }}
 QListWidget::item {{ border-bottom: 1px solid #edf0f3; }}
 QListWidget::item:selected {{ background: #e6eff9; }}

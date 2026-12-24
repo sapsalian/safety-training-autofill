@@ -15,6 +15,7 @@ from . import theme
 TEMPLATE_MIME = "application/x-safetyplan-template"
 HEADER = 28
 CHIP = 21
+TALL_CHIP = 36  # 자리가 남으면 제목을 두 줄로 보여준다
 
 
 class CalendarView(QWidget):
@@ -107,12 +108,14 @@ class CalendarView(QWidget):
             painter.drawText(head, Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight, name)
 
         plans = self._plans.get(day, [])
-        room = max(1, int((cell.height() - 28) // CHIP))
+        space = cell.height() - 28
+        height = TALL_CHIP if len(plans) * TALL_CHIP <= space else CHIP
+        room = max(1, int(space // height))
         shown = plans if len(plans) <= room else plans[: room - 1]
         y = cell.top() + 26
         for plan in shown:
-            self._paint_chip(painter, QRectF(cell.left() + 4, y, cell.width() - 8, CHIP - 3), plan)
-            y += CHIP
+            self._paint_chip(painter, QRectF(cell.left() + 4, y, cell.width() - 8, height - 3), plan)
+            y += height
         if len(shown) < len(plans):
             painter.setPen(QColor(theme.MUTED))
             painter.drawText(QRectF(cell.left() + 8, y, cell.width() - 12, CHIP), Qt.AlignmentFlag.AlignVCenter,
@@ -124,11 +127,31 @@ class CalendarView(QWidget):
         mark, color = self._mark(plan)
         text_width = box.width() - (28 if mark else 12)
         painter.setPen(QColor(theme.INK))
-        text = painter.fontMetrics().elidedText(plan.content.title, Qt.TextElideMode.ElideRight, int(text_width))
-        painter.drawText(box.adjusted(8, 0, 0, 0), Qt.AlignmentFlag.AlignVCenter, text)
+        font = QFont(self.font())
+        font.setPointSizeF(9)
+        painter.setFont(font)
+        lines = self._wrap(painter.fontMetrics(), plan.content.title, text_width, 2 if box.height() > CHIP else 1)
+        painter.drawText(QRectF(box.left() + 8, box.top(), text_width + 4, box.height()),
+                         Qt.AlignmentFlag.AlignVCenter, "\n".join(lines))
+        painter.setFont(self.font())
         if mark:
             painter.setPen(QColor(color))
             painter.drawText(box.adjusted(0, 0, -5, 0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight, mark)
+
+    @staticmethod
+    def _wrap(metrics, text: str, width: float, count: int) -> list[str]:
+        lines = []
+        while text and len(lines) < count - 1:
+            end = len(text)
+            while end > 1 and metrics.horizontalAdvance(text[:end].rstrip()) > width:
+                end -= 1
+            if end < len(text) and (space := text.rfind(" ", 0, end + 1)) > 0:
+                end = space
+            lines.append(text[:end].strip())
+            text = text[end:].strip()
+        if text:
+            lines.append(metrics.elidedText(text, Qt.TextElideMode.ElideRight, int(width)))
+        return lines
 
     def _mark(self, plan: Plan) -> tuple[str, str]:
         if plan.key in self._failed:
