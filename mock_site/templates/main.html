@@ -19,7 +19,7 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 #tabs i{font-style:normal;margin-left:9px;color:#7d8b99}
 #content{flex:1;min-height:0}#content iframe{border:0;width:100%;height:100%;display:block}
 </style>{% endblock %}
-{% block body %}<div class="mock">시연용 모의 사이트입니다. 회사, 현장, 사람은 모두 지어낸 것입니다.</div>
+{% block body %}<div class="mock">시연용 모의 사이트입니다. 정보 보호를 위해 가상의 데이터를 사용합니다.</div>
 <div class="head"><b>모의건설 안전보건관리시스템</b><select aria-label="현장"><option>모의 1단지 신축공사</option><option>모의 2단지 신축공사</option></select>
 <span class="r">안전관리자 ({{ session.user }}) 님 &nbsp;|&nbsp; <a href="/logout" style="color:inherit">로그아웃</a></span></div>
 {% if menu == "topbar" %}<ul id="topbar">{% for top, sub in old_menu %}<li><a onclick="this.parentNode.classList.toggle('open')">{{ top }}</a><ul><li><a onclick="show('{{ sub }}');this.closest('.open').classList.remove('open')">{{ sub }}</a></li></ul></li>{% endfor %}</ul>{% endif %}

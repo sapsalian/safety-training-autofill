@@ -69,7 +69,7 @@ The menu change between v1 and v2 meant editing code. v3 keeps menu and field lo
 ### A site that cannot be shown
 
 The real site needs a company account and cannot be made public. I built **a mock site** that keeps the same steps
-but uses made-up names throughout. The published v1 and v2 use those names too, so they run on it with their behavior unchanged.
+but uses fictional names and data to protect company information. The published v1 and v2 use those names too, so they run on it with their behavior unchanged.
 It can fail or delay saves on demand, so old and new versions face the same conditions.
 
 ### Lost source code

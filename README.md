@@ -12,7 +12,7 @@
 
 [![Registering by hand and with safety-training-autofill, side by side](docs/images/demo.en.gif)](#full-video)
 
-<sub>Both sides start at 10x speed; once the app is done, the rest by hand plays at 580x. [Watch the full video (65 s)](#full-video)</sub>
+<sub>Both sides start at 10x speed; once the app is done, the rest by hand plays at 580x. [Watch the full video (64 s)](#full-video)</sub>
 
 </div>
 
@@ -25,7 +25,7 @@ Registering 52 plans for one month, 11 fields each:
 
 | By hand | safety-training-autofill, first month | From the next month on |
 |---|---|---|
-| 60 min 30 s | **2 min 57 s** | **37 s** |
+| 60 min 30 s | **2 min 52 s** | **33 s** |
 
 The first month includes typing in the two trainings once. When the app finished, only 2 of 52 plans were done by hand.
 Nothing was missing or duplicated, even when one save in ten failed or the run was stopped halfway.
